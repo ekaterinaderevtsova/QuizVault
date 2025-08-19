@@ -1,0 +1,5 @@
+config:
+  serverPort: "3001"
+  allowOrigins: "http://localhost:5173"
+  envType: "dev"
+  webAppUrl: "http://localhost:5173"

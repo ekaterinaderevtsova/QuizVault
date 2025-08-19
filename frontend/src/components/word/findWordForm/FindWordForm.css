@@ -1,0 +1,31 @@
+.find-word-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.find-word__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.find-word-results .find-word__input {
+}
+
+.find-word-results {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.find-word-results > :last-child {
+  border-bottom: none;
+}

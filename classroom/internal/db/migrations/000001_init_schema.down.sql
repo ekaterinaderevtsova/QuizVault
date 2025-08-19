@@ -1,0 +1,3 @@
+-- DROP TABLE IF EXISTS roles CASCADE;
+-- DROP TABLE IF EXISTS users_roles CASCADE;
+-- DROP TABLE IF EXISTS teacher_students CASCADE;

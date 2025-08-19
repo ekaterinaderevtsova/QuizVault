@@ -1,0 +1,67 @@
+.module-item {
+  //border: 1px solid #ddd;
+  border: none; /* Border to enhance visibility */
+  border-radius: 10px;
+  padding: 15px 20px;
+  color: #1a3e6f;
+  //box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  background-color: #ecf6ff;
+  position: relative;
+  height: 80px;
+}
+
+/* .module-item:hover {
+  transform: scale(1.05);
+} */
+
+.module-item__actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.module-item__action-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.module-item__action-button:hover {
+  color: #333;
+}
+
+.module-item__title {
+  font-weight: bold;
+  font-size: 18px;
+  color: #1a3e6f;
+  margin-bottom: 4px;
+}
+
+.module-item__word-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.module-item__word-count {
+  font-size: 14px;
+  color: #777;
+}
+
+.module-item__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px;
+  z-index: 1; /* Чтобы область клика была поверх фона, но под кнопками */
+  transition: transform 0.2s;
+}

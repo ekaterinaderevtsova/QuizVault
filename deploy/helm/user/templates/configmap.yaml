@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "user.fullname" . }}-config
+data:
+  SERVER_PORT: {{ .Values.config.serverPort | quote }}
+  ALLOW_ORIGINS: {{ .Values.config.allowOrigins | quote }}
+  ENV_TYPE: {{ .Values.config.envType | quote }}
+  GRPC_SERVER_HOST: {{ .Values.config.grpcServerHost | quote }}
+  GRPC_SERVER_PORT: {{ .Values.config.grpcServerPort | quote }}

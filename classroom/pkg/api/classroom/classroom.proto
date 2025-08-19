@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package classroom;
+
+option go_package = "classroom/pkg/api/classroom;classroom";
+
+service ClassroomService {
+  rpc HandleInvitationAnswer (HandleInvitationAnswerRequest) returns (HandleInvitationAnswerResponse);
+}
+
+message HandleInvitationAnswerRequest {
+    string invitation_uuid = 1;
+    bool is_accepted = 2;
+}
+
+message HandleInvitationAnswerResponse {
+   string classroom_name = 1;
+}

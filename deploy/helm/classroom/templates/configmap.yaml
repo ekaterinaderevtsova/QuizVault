@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "classroom.fullname" . }}-config
+data:
+  SERVER_PORT: {{ .Values.config.serverPort | quote }}
+  ALLOW_ORIGINS: {{ .Values.config.allowOrigins | quote }}
+  ENV_TYPE: {{ .Values.config.envType | quote }}
+  GRPC_SERVER_HOST: {{ .Values.config.grpcServerHost| quote }}
+  GRPC_SERVER_PORT: {{ .Values.config.grpcServerPort | quote }}
+  USER_SERVICE_HOST: {{ .Values.config.userServiceHost | quote }}
+  USER_SERVICE_PORT: {{ .Values.config.userServicePort | quote }}
+  TELEGRAM_BOT_SERVICE_HOST: {{ .Values.config.telegramBotServiceHost | quote }}
+  TELEGRAM_BOT_SERVICE_PORT: {{ .Values.config.telegramBotServicePort | quote }}

@@ -1,0 +1,18 @@
+.module-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  max-width: 475px;
+  margin: 0 auto;
+  padding: 20px 20px 20px 20px;
+  overflow-y: auto;
+  height: 100%;
+  /* height: calc(100vh - 90px); */
+}
+
+.module-list {
+  display: grid;
+  gap: 15px;
+}

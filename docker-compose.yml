@@ -1,0 +1,121 @@
+version: "3.9"
+services:
+  user:
+    build:
+      context: ./user
+      dockerfile: Dockerfile
+    container_name: user
+    ports:
+      - "50051:50051"
+      - "3000:3000"
+    volumes:
+      - ./user/logs:/var/log/user
+    depends_on:
+      - user_db
+    networks:
+      - network
+  user_db:
+    image: postgres:17.2-alpine3.20
+    container_name: user_db
+    volumes:
+      - user_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    env_file:
+      - ./user/.env
+    networks:
+      - network
+  telegram_bot:
+    build:
+      context: ./telegram-bot
+      dockerfile: Dockerfile
+    container_name: telegram_bot
+    ports:
+      - "50053:50053"
+    volumes:
+      - ./telegram-bot/logs:/var/log/telegram-bot
+    networks:
+      - network
+  classroom:
+    build:
+      context: ./classroom
+      dockerfile: Dockerfile
+    container_name: classroom
+    ports:
+      - "50052:50052"
+      - "3002:3002"
+    volumes:
+      - ./classroom/logs:/var/log/classroom
+    depends_on:
+      - classroom_db
+    networks:
+      - network
+  classroom_db:
+    image: postgres:17.2-alpine3.20
+    container_name: classroom_db
+    volumes:
+      - classroom_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    env_file:
+      - ./classroom/.env
+    networks:
+      - network
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/local.nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/logs:/var/log/nginx
+    depends_on:
+      - telegram_bot
+      - classroom
+    networks:
+      - network
+  # grafana:
+  #   build:
+  #     context: ./grafana
+  #     dockerfile: Dockerfile
+  #   container_name: grafana
+  #   ports:
+  #     - "3003:3000"
+  #   env_file:
+  #     - ./grafana/.env
+  #   depends_on:
+  #     - classroom_db
+  #     - telegram_bot_db
+  #     - auth_db
+  #   networks:
+  #     - network
+  # loki:
+  #   image: grafana/loki:latest
+  #   container_name: loki
+  #   ports:
+  #     - "3100:3100"
+  #   volumes:
+  #     - ./loki-config.yaml:/etc/loki/local-config.yaml
+  #   command: -config.file=/etc/loki/local-config.yaml
+  #   networks:
+  #     - network
+  # promtail:
+  #   image: grafana/promtail:latest
+  #   container_name: promtail
+  #   volumes:
+  #     - ./promtail-config.yaml:/etc/promtail/config.yml
+  #     - ./nginx/logs:/var/log/nginx
+  #     - ./auth/logs:/var/log/auth
+  #     - ./classroom/logs:/var/log/classroom
+  #     - ./telegram-bot/logs:/var/log/telegram-bot
+  #   command: -config.file=/etc/promtail/config.yml
+  #   networks:
+  #     - network
+volumes:
+  user_postgres_data:
+  telegram_bot_postgres_data:
+  classroom_postgres_data:
+  # grafana_data:
+networks:
+  network:

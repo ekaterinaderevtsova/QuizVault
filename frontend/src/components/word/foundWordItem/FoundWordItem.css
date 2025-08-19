@@ -1,0 +1,35 @@
+.found-word-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  color: #1a3e6f;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.found-word-item:hover {
+  background-color: #f8faff;
+}
+
+.found-word-item:active {
+  background-color: #eef4ff;
+}
+
+.main-word {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.meta-info {
+  display: flex;
+  gap: 12px;
+  color: #7a94b8;
+  font-size: 13px;
+}
+
+.meta-info span:not(:last-child)::after {
+  content: "•";
+  margin-left: 12px;
+}

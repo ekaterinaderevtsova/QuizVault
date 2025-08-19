@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package user;
+
+import "google/protobuf/empty.proto";
+
+option go_package = "user/pkg/api/user;user";
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (google.protobuf.Empty);
+  rpc GetUserByUUID (GetUserByUUIDRequest) returns (GetUserResponse);
+  rpc GetUserByName (GetUserByNameRequest) returns (GetUserResponse);
+}
+
+message CreateUserRequest {
+  string name = 1;
+  int64 telegram_id = 2;
+}
+
+message GetUserByUUIDRequest {
+  string uuid = 1;
+}
+
+message GetUserByNameRequest {
+  string name = 1;
+}
+
+message GetUserResponse {
+  string uuid = 1;
+  string name = 2;
+  int64 telegram_id = 3;
+}

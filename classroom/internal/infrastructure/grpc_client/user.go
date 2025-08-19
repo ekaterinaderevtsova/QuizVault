@@ -1,0 +1,65 @@
+package grpcclient
+
+import (
+	"classroom/internal/domain"
+	pb "classroom/pkg/api/user/gen"
+	"context"
+
+	"github.com/google/uuid"
+)
+
+type UserServiceClient struct {
+	client pb.UserServiceClient
+}
+
+func NewUserServiceClient(client pb.UserServiceClient) *UserServiceClient {
+	return &UserServiceClient{client: client}
+}
+
+func (c *UserServiceClient) GetUserByUUID(ctx context.Context, userUUID uuid.UUID) (*domain.User, error) {
+	in := &pb.GetUserByUUIDRequest{
+		Uuid: userUUID.String(),
+	}
+
+	res, err := c.client.GetUserByUUID(ctx, in)
+	if err != nil {
+		return nil, err
+	}
+
+	parsedUUID, err := uuid.Parse(res.Uuid)
+	if err != nil {
+		return nil, err
+	}
+
+	user := &domain.User{
+		UUID:       parsedUUID,
+		Name:       res.Name,
+		TelegramID: res.TelegramId,
+	}
+
+	return user, nil
+}
+
+func (c *UserServiceClient) GetUserByName(ctx context.Context, name string) (*domain.User, error) {
+	in := &pb.GetUserByNameRequest{
+		Name: name,
+	}
+
+	res, err := c.client.GetUserByName(ctx, in)
+	if err != nil {
+		return nil, err
+	}
+
+	parsedUUID, err := uuid.Parse(res.Uuid)
+	if err != nil {
+		return nil, err
+	}
+
+	user := &domain.User{
+		UUID:       parsedUUID,
+		Name:       res.Name,
+		TelegramID: res.TelegramId,
+	}
+
+	return user, nil
+}

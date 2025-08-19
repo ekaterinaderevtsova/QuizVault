@@ -1,0 +1,15 @@
+replicaCount: 1
+
+image:
+  repository: moon1it/user
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+envFrom:
+  secretRef:
+    name: user-secret

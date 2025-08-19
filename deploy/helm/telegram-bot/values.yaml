@@ -1,0 +1,15 @@
+replicaCount: 1
+
+image:
+  repository: moon1it/telegram_bot
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3001
+
+envFrom:
+  secretRef:
+    name: telegram-bot-secret

@@ -1,0 +1,10 @@
+config:
+  serverPort: "3002"
+  allowOrigins: "https://vocabvaultapp.netlify.app"
+  envType: "dev"
+  grpcServerHost: "0.0.0.0"
+  grpcServerPort: "50052"
+  userServiceHost: "user"
+  userServicePort: "50051"
+  telegramBotServiceHost: "telegram-bot"
+  telegramBotServicePort: "50053"

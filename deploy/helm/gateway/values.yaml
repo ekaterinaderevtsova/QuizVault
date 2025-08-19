@@ -1,0 +1,16 @@
+clusterIssuer:
+  email: ""
+
+ingress:
+  host: ""
+  className: "nginx"
+  services:
+    user:
+      path: /user
+      port: 80
+    classroom:
+      path: /classroom
+      port: 80
+    moneytracker:
+      path: /money-tracker
+      port: 80

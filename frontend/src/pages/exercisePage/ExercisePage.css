@@ -1,0 +1,138 @@
+.exercise-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 475px;
+  margin: 0 auto;
+  padding: 20px 20px 20px 20px;
+  overflow-y: auto;
+  height: 100%;
+  /* height: calc(100vh - 90px); */
+}
+
+.exercise-settings__wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.generate-exercise-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* Full width */
+  padding: 15px 20px;
+  background-color: #1a3e6f; /* Transparent background */
+  border: none; /* Border to enhance visibility */
+  border-radius: 10px; /* Rounded corners */
+  color: white; /* Blue text */
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none; /* Remove underline */
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth hover effect */
+}
+
+.generate-exercise-button:hover {
+  background-color: #104911;
+}
+
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.exercise-item {
+  border: 2px solid #ecf6ff; /* Add a solid style and specify the color */
+  border-radius: 10px;
+  padding: 10px 10px 10px 15px;
+  color: #1a3e6f;
+  transition: transform 0.2s;
+  background-color: #ffffff; /* Fix the hex code for white */
+  position: relative;
+  overflow: hidden; /* Ensures no content spills outside */
+}
+
+.exercise-sentence {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.exercise-input {
+  padding: 5px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.exercise-input.correct {
+  border-color: green;
+  background-color: #e6ffe6;
+}
+
+.exercise-input.incorrect {
+  border-color: red;
+  background-color: #ffe6e6;
+}
+
+.exercise-input:focus {
+  outline: none;
+}
+
+.exercise-check-button__wrapper {
+  width: 100%;
+}
+
+.validate-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* Full width */
+  padding: 15px 20px;
+  background-color: #1a3e6f; /* Transparent background */
+  border: none; /* Border to enhance visibility */
+  border-radius: 10px; /* Rounded corners */
+  color: white; /* Blue text */
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none; /* Remove underline */
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth hover effect */
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.exercise-word-list {
+  padding: 10px;
+  background-color: #ecf6ff;
+  color: #1a3e6f;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  flex-wrap: wrap; /* Wraps words to the next line if necessary */
+  gap: 0; /* No extra space between spans */
+  justify-content: flex-start; /* Aligns items to the left */
+}
+
+span {
+  word-break: keep-all;
+  hyphens: none;
+}

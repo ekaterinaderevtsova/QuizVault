@@ -1,0 +1,20 @@
+.module-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.module-modal-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.module-modal-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  /* box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); */
+}

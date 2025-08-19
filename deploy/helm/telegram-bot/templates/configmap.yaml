@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "telegram-bot.fullname" . }}-config
+data:
+    SERVER_PORT: {{ .Values.config.serverPort | quote }}
+    ALLOW_ORIGINS: {{ .Values.config.allowOrigins | quote }}
+    ENV_TYPE: {{ .Values.config.envType | quote }}
+    WEB_APP_URL: {{ .Values.config.webAppUrl | quote }}
+    GRPC_SERVER_HOST: {{ .Values.config.grpcServerHost| quote }}
+    GRPC_SERVER_PORT: {{ .Values.config.grpcServerPort | quote }}
+    USER_SERVICE_HOST: {{ .Values.config.userServiceHost | quote }}
+    USER_SERVICE_PORT: {{ .Values.config.userServicePort | quote }}
+    CLASSROOM_SERVICE_HOST: {{ .Values.config.classroomServiceHost | quote }}
+    CLASSROOM_SERVICE_PORT: {{ .Values.config.classroomServicePort | quote }}

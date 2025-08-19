@@ -1,0 +1,15 @@
+replicaCount: 1
+
+image:
+  repository: moon1it/classroom
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3002
+
+envFrom:
+  secretRef:
+    name: classroom-secret

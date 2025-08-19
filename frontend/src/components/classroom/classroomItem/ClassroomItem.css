@@ -1,0 +1,49 @@
+/* Classroom Item Styling */
+.classroom-item {
+  padding: 10px;
+  background-color: #fff;
+  position: relative;
+  height: auto;
+  display: flex;
+  flex-direction: column; /* Adjust layout to allow for actions above */
+}
+
+.classroom-item__link {
+  display: flex;
+  align-items: center;
+  text-decoration: none; /* Remove underline from Link */
+  color: inherit; /* Inherit text color */
+}
+
+.classroom-item__content {
+  display: flex;
+  align-items: center;
+}
+
+.classroom-item__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px; /* Adjust size as needed */
+  height: 40px; /* Adjust size as needed */
+  background-color: #eef4ff; /* Light blue background */
+  border-radius: 50%;
+  font-size: 18px; /* Adjust font size */
+  color: #1a3e6f; /* Dark blue text */
+  font-weight: bold;
+  margin-right: 15px; /* Space between icon and text */
+}
+
+.classroom-item__title {
+  font-weight: bold;
+  font-size: 18px;
+  color: #1a3e6f;
+}
+
+.classroom-item__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  color: #555;
+}

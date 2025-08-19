@@ -1,0 +1,11 @@
+config:
+  serverPort: "3001"
+  allowOrigins: "https://vocabvaultapp.netlify.app"
+  envType: "dev"
+  webAppUrl: "https://vocabvaultapp.netlify.app"
+  grpcServerHost: "0.0.0.0"
+  grpcServerPort: "50053"
+  userServiceHost: "user"
+  userServicePort: "50051"
+  classroomServiceHost: "classroom"
+  classroomServicePort: "50052"

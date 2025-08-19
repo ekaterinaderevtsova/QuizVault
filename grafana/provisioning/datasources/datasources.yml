@@ -1,0 +1,49 @@
+apiVersion: 1
+datasources:
+  - name: classroom_db
+    type: postgres
+    access: proxy
+    url: classroom_db:5432
+    user: ${POSTGRES_CLASSROOM_USER}
+    secureJsonData:
+      password: ${POSTGRES_CLASSROOM_PASSWORD}
+    database: ${POSTGRES_CLASSROOM_DB}
+    isDefault: true
+    editable: true
+    jsonData:
+      sslmode: "disable"
+  - name: telegram_bot_db
+    type: postgres
+    access: proxy
+    url: telegram_bot_db:5432
+    user: ${POSTGRES_TELEGRAM_BOT_USER}
+    secureJsonData:
+      password: ${POSTGRES_TELEGRAM_BOT_PASSWORD}
+    database: ${POSTGRES_TELEGRAM_BOT_DB}
+    isDefault: false
+    editable: true
+    jsonData:
+      sslmode: "disable"
+  - name: auth_db
+    type: postgres
+    access: proxy
+    url: auth_db:5432
+    user: ${POSTGRES_AUTH_USER}
+    secureJsonData:
+      password: ${POSTGRES_AUTH_PASSWORD}
+    database: ${POSTGRES_AUTH_DB}
+    isDefault: false
+    editable: true
+    jsonData:
+      sslmode: "disable"
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    version: 1
+    isDefault: false
+    editable: false
+    # jsonData:
+    #   httpHeaderName1: X-Scope-OrgID
+    # secureJsonData:
+    #   httpHeaderValue1: default

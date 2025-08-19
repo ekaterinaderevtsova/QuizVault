@@ -1,0 +1,63 @@
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.invitation-panel {
+  display: flex;
+  gap: 10px;
+}
+
+.input-field {
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.invite-button {
+  padding: 8px;
+  background-color: #1a3e6f;
+  border: none;
+  border-radius: 10px;
+  color: white; /* Blue text */
+  font-size: 15px;
+  font-weight: bold;
+  width: 90px;
+}
+
+.participants-list {
+  list-style: none;
+  padding: 0;
+}
+
+.participant-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  color: #1a3e6f;
+}
+
+.role-select {
+  padding: 4px;
+  font-size: 14px;
+  border: none;
+  color: #1a3e6f;
+}
+
+.role {
+  padding-right: 22px;
+  padding-left: 4px;
+  font-size: 14px;
+  border: none;
+  color: #1a3e6f;
+}
+
+.participants-title {
+}
+
+.participant-item__settings {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

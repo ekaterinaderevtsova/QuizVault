@@ -1,0 +1,6 @@
+config:
+  serverPort: "3000"
+  allowOrigins: "https://vocabvaultapp.netlify.app"
+  envType: "prod"
+  grpcServerHost: "0.0.0.0"
+  grpcServerPort: "50051"

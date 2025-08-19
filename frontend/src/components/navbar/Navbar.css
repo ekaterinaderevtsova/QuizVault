@@ -1,0 +1,46 @@
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  z-index: 100;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+  height: 90px;
+  padding: 15px 0px 25px 0px;
+}
+
+.navbar__item {
+  text-decoration: none;
+  color: #757575;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.navbar__icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.navbar__label {
+  font-size: 0.75rem;
+}
+
+.navbar__item.active {
+  color: #d4871b;
+  transform: scale(1.05);
+}
+
+.navbar__item:hover {
+  color: #dd5c36;
+}

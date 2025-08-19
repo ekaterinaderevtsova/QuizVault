@@ -1,0 +1,25 @@
+.create-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* Full width */
+  padding: 15px 20px;
+  background-color: #1a3e6f; /* Transparent background */
+  border: none; /* Border to enhance visibility */
+  border-radius: 10px; /* Rounded corners */
+  color: white; /* Blue text */
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none; /* Remove underline */
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth hover effect */
+}
+
+.create-button:hover {
+  background-color: #1a3e6f; /* Change background on hover */
+  color: white; /* Change text color on hover */
+}
+
+.create-icon {
+  margin-right: 10px; /* Space between icon and text */
+}

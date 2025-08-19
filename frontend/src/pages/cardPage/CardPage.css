@@ -1,0 +1,52 @@
+.card-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 475px;
+  margin: 0 auto;
+  padding: 20px;
+  overflow-y: auto;
+  height: 80%;
+  /* height: calc(100vh - 90px); */
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.card-navigation {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.card-navigation button {
+  background-color: #1a3e6f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.nav-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+  width: 35%;
+}
+
+.shuffle-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20%;
+}
